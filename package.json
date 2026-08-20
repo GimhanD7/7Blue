@@ -1,0 +1,11 @@
+{
+  "name": "nettovo-project",
+  "version": "1.0.0",
+  "description": "Root script to start both frontend and backend",
+  "scripts": {
+    "start": "concurrently \"cd backend && .\\venv\\Scripts\\activate && uvicorn app.main:app --reload\" \"cd frontend && npm run dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
