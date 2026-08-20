@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     """
     Application settings, typically loaded from environment variables.
     """
-    APP_NAME: str = "Nettovo API"
+    APP_NAME: str = "7BLUE API"
     
     # MySQL connection string format: mysql+pymysql://user:password@host/dbname
     # Update these with your DBeaver connection details

@@ -54,10 +54,7 @@ const Layout = () => {
       {/* Sidebar (Blue Theme) */}
       <aside className={`fixed md:sticky top-0 left-0 h-screen w-[280px] bg-blue-700 text-white flex flex-col z-50 transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0 shadow-2xl md:shadow-none"}`}>
         <div className="p-6 flex items-center gap-3 border-b border-blue-600">
-          <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-sm">
-            <Droplet size={24} className="text-blue-600" />
-          </div>
-          <h2 className="text-2xl font-bold text-white tracking-tight">Nettovo</h2>
+          <img src="/logo.jpeg" alt="7BLUE" className="h-12 w-auto bg-white p-1 rounded-lg shadow-sm" />
           <button className="md:hidden ml-auto text-blue-200 hover:text-white bg-blue-800 rounded-md p-1" onClick={() => setSidebarOpen(false)}>
             <X size={24} />
           </button>

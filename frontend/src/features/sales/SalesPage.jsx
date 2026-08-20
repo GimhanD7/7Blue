@@ -162,7 +162,7 @@ const SalesPage = () => {
         {/* Printable Area */}
         <div id="printable-receipt" className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 max-w-sm w-full mb-6">
           <div className="text-center mb-6 border-b border-dashed border-slate-300 pb-6">
-            <h2 className="text-2xl font-black text-slate-900 tracking-tight">NETTOVO</h2>
+            <img src="/logo.jpeg" alt="7BLUE" className="h-10 w-auto mx-auto mb-2" />
             <p className="text-sm text-slate-500 mt-1">Receipt #{completedSale.id}</p>
             <p className="text-sm text-slate-500">{completedSale.date}</p>
           </div>

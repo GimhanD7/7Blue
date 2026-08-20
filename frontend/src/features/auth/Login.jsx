@@ -36,10 +36,7 @@ const Login = () => {
         <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-blue-700 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-pulse" style={{ animationDelay: '-3s' }}></div>
         
         <div className="relative z-10 text-center max-w-md">
-          <div className="w-20 h-20 bg-white text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-xl">
-            <Droplet size={40} />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">Nettovo</h1>
+          <img src="/logo.jpeg" alt="7BLUE" className="h-24 w-auto mx-auto mb-6 bg-white p-2 rounded-2xl shadow-xl" />
           <p className="text-blue-100 text-lg md:text-xl leading-relaxed">
             The complete pure water management system. Track inventory, record sales, and manage your suppliers all in one place.
           </p>
