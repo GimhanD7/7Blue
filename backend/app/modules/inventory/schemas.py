@@ -10,6 +10,7 @@ class InventoryItemBase(BaseModel):
     cost_price: Optional[float] = None
     category: Optional[str] = None
     unit_type: Optional[str] = None
+    image_url: Optional[str] = None
 
 class InventoryItemCreate(InventoryItemBase):
     pass
@@ -22,6 +23,7 @@ class InventoryItemUpdate(BaseModel):
     cost_price: Optional[float] = None
     category: Optional[str] = None
     unit_type: Optional[str] = None
+    image_url: Optional[str] = None
 
 class StockAdjustment(BaseModel):
     quantity_change: int

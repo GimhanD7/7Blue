@@ -12,6 +12,8 @@ from app.modules.inventory import routes as inventory
 from app.modules.sales import routes as sales
 from app.modules.customers import routes as customers
 from app.modules.suppliers import routes as suppliers
+from app.modules.orders import routes as orders
+from app.modules.cash import routes as cash
 
 api_router = APIRouter()
 
@@ -30,3 +32,7 @@ api_router.include_router(sales.router, prefix="/sales", tags=["sales"])
 api_router.include_router(customers.router, prefix="/customers", tags=["customers"])
 # Include the suppliers router
 api_router.include_router(suppliers.router, prefix="/suppliers", tags=["suppliers"])
+# Include the orders router
+api_router.include_router(orders.router, prefix="/orders", tags=["orders"])
+# Include the cash drawer router
+api_router.include_router(cash.router, prefix="/cash", tags=["cash"])

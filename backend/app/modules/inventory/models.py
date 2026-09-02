@@ -16,6 +16,7 @@ class InventoryItem(Base):
     cost_price = Column(Float, nullable=True)
     category = Column(String(50), nullable=True)
     unit_type = Column(String(20), nullable=True)
+    image_url = Column(String(255), nullable=True)
     
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
     updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)

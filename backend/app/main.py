@@ -15,6 +15,8 @@ from app.modules.inventory.models import InventoryItem
 from app.modules.sales.models import Sale, SaleItem
 from app.modules.customers.models import Customer
 from app.modules.suppliers.models import Supplier, PurchaseBatch
+from app.modules.orders.models import Order, OrderItem
+from app.modules.cash.models import CashSession, CashTransaction
 
 import os
 # pyrefly: ignore [missing-import]

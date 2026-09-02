@@ -67,6 +67,16 @@ def create_sale(db: Session, sale_in: SaleCreate, current_user: User):
     db.commit()
     db.refresh(sale)
 
+    # Record to active cash drawer session if cash payment
+    if sale_in.payment_method and sale_in.payment_method.lower() == "cash":
+        try:
+            from app.modules.cash.service import get_open_session, record_sale_transaction
+            active_session = get_open_session(db, current_user.id)
+            if active_session:
+                record_sale_transaction(db, active_session, total_amount)
+        except Exception as e:
+            print(f"Notice: Could not record to cash session: {e}")
+
     # 4. Log the activity
     log_activity(
         db=db,
