@@ -7,7 +7,10 @@ const getHeaders = () => {
 
 export const getSuppliers = async (skip = 0, limit = 100) => {
   const response = await fetch(`${API_URL}/suppliers/?skip=${skip}&limit=${limit}`, { headers: getHeaders() });
-  if (!response.ok) throw new Error("Failed to fetch suppliers");
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.detail || "Failed to fetch suppliers");
+  }
   return response.json();
 };
 
@@ -15,13 +18,19 @@ export const createSupplier = async (supplierData) => {
   const response = await fetch(`${API_URL}/suppliers/`, {
     method: "POST", headers: getHeaders(), body: JSON.stringify(supplierData)
   });
-  if (!response.ok) throw new Error("Failed to create supplier");
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.detail || "Failed to create supplier");
+  }
   return response.json();
 };
 
 export const getPurchaseBatches = async (skip = 0, limit = 100) => {
   const response = await fetch(`${API_URL}/suppliers/batches?skip=${skip}&limit=${limit}`, { headers: getHeaders() });
-  if (!response.ok) throw new Error("Failed to fetch batches");
+  if (!response.ok) {
+    const err = await response.json().catch(() => ({}));
+    throw new Error(err.detail || "Failed to fetch batches");
+  }
   return response.json();
 };
 

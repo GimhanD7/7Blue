@@ -30,9 +30,12 @@ def get_low_stock_count(
     """
     Get the total number of items currently low in stock.
     """
-    from app.modules.inventory.models import InventoryItem
-    count = db.query(InventoryItem).filter(InventoryItem.quantity <= InventoryItem.low_stock_threshold).count()
-    return count
+    try:
+        from app.modules.inventory.models import InventoryItem
+        count = db.query(InventoryItem).filter(InventoryItem.quantity <= InventoryItem.low_stock_threshold).count()
+        return count or 0
+    except Exception:
+        return 0
 
 @router.post("/", response_model=schemas.InventoryItemRead)
 def create_inventory_item(
