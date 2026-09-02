@@ -10,6 +10,9 @@ class Order(Base):
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     total_amount = Column(Float, nullable=False)
     status = Column(String(50), nullable=False, default="pending") # pending, accepted, completed, cancelled
+    delivery_address = Column(String(255), nullable=True)
+    contact_phone = Column(String(50), nullable=True)
+    delivery_notes = Column(String(255), nullable=True)
     created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
     updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
 

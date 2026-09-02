@@ -45,6 +45,20 @@ def init_db():
         # Fallback to create_all to ensure any new models not in SQL are created
         Base.metadata.create_all(bind=engine)
 
+    # Ensure delivery fields exist in orders table
+    try:
+        if inspector.has_table("orders"):
+            cols = [c["name"] for c in inspector.get_columns("orders")]
+            with engine.begin() as conn:
+                if "delivery_address" not in cols:
+                    conn.execute(text("ALTER TABLE `orders` ADD COLUMN `delivery_address` VARCHAR(255) NULL"))
+                if "contact_phone" not in cols:
+                    conn.execute(text("ALTER TABLE `orders` ADD COLUMN `contact_phone` VARCHAR(50) NULL"))
+                if "delivery_notes" not in cols:
+                    conn.execute(text("ALTER TABLE `orders` ADD COLUMN `delivery_notes` VARCHAR(255) NULL"))
+    except Exception as e:
+        print(f"Notice during orders schema update: {e}")
+
 init_db()
 
 def create_app() -> FastAPI:

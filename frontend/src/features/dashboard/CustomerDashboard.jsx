@@ -10,13 +10,15 @@ import {
   Droplets,
   Star,
   TrendingUp,
-  XCircle
+  XCircle,
+  MapPin
 } from "lucide-react";
 import { api } from "../../services/api";
 
 const StatusPill = ({ status }) => {
   const map = {
     pending: { label: 'Pending', cls: 'bg-amber-100 text-amber-700' },
+    accepted: { label: 'Accepted', cls: 'bg-blue-100 text-blue-700' },
     completed: { label: 'Delivered', cls: 'bg-emerald-100 text-emerald-700' },
     cancelled: { label: 'Cancelled', cls: 'bg-red-100 text-red-600' },
   };
@@ -183,24 +185,34 @@ const CustomerDashboard = () => {
             {orders.slice(0, 8).map((order, idx) => (
               <div
                 key={order.id}
-                className={`flex items-center justify-between px-6 py-4 hover:bg-slate-50 transition-colors ${idx < orders.length - 1 ? 'border-b border-slate-100' : ''}`}
+                className={`flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:px-6 sm:py-4 hover:bg-slate-50 transition-colors gap-3 ${idx < orders.length - 1 ? 'border-b border-slate-100' : ''}`}
               >
                 <div className="flex items-center gap-4">
                   <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                     order.status === 'completed' ? 'bg-emerald-50' :
+                    order.status === 'accepted' ? 'bg-blue-50' :
                     order.status === 'cancelled' ? 'bg-red-50' : 'bg-amber-50'
                   }`}>
                     {order.status === 'completed' ? <CheckCircle2 size={18} className="text-emerald-500" /> :
+                     order.status === 'accepted' ? <Package size={18} className="text-blue-500" /> :
                      order.status === 'cancelled' ? <XCircle size={18} className="text-red-500" /> :
                      <Clock size={18} className="text-amber-500" />}
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-slate-800">Order #{order.id}</p>
-                    <p className="text-xs text-slate-400">{new Date(order.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</p>
+                    <p className="text-xs text-slate-400">
+                      {new Date(order.created_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+                    </p>
+                    {order.delivery_address && (
+                      <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5 truncate max-w-xs">
+                        <MapPin size={11} className="text-blue-500 shrink-0" />
+                        <span className="truncate">{order.delivery_address}</span>
+                      </p>
+                    )}
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <p className="font-bold text-slate-900 hidden sm:block">Rs. {order.total_amount.toFixed(2)}</p>
+                <div className="flex items-center justify-between sm:justify-end gap-4 pl-14 sm:pl-0">
+                  <p className="font-bold text-slate-900">Rs. {order.total_amount.toFixed(2)}</p>
                   <StatusPill status={order.status} />
                 </div>
               </div>

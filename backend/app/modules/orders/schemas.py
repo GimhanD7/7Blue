@@ -22,10 +22,15 @@ class OrderItemRead(OrderItemBase):
         from_attributes = True
 
 class OrderBase(BaseModel):
-    pass
+    delivery_address: Optional[str] = None
+    contact_phone: Optional[str] = None
+    delivery_notes: Optional[str] = None
 
 class OrderCreate(OrderBase):
     items: List[OrderItemCreate]
+    delivery_address: Optional[str] = None
+    contact_phone: Optional[str] = None
+    delivery_notes: Optional[str] = None
 
 class OrderUpdateStatus(BaseModel):
     status: str # pending, accepted, completed, cancelled
@@ -35,6 +40,9 @@ class OrderRead(OrderBase):
     user_id: int
     total_amount: float
     status: str
+    delivery_address: Optional[str] = None
+    contact_phone: Optional[str] = None
+    delivery_notes: Optional[str] = None
     created_at: datetime
     updated_at: datetime
     items: List[OrderItemRead] = []

@@ -391,11 +391,14 @@ const SalesPage = () => {
                   onChange={(e) => setNewCustomerName(e.target.value)}
                 />
                 <input 
-                  type="text" 
-                  placeholder="Phone Number (Optional)" 
+                  type="tel" 
+                  inputMode="numeric"
+                  pattern="[0-9]*"
+                  maxLength={15}
+                  placeholder="Phone Number (numbers only, optional)" 
                   className="w-full px-3 py-2 border border-slate-200 rounded outline-none focus:border-blue-500 text-sm"
                   value={newCustomerPhone}
-                  onChange={(e) => setNewCustomerPhone(e.target.value)}
+                  onChange={(e) => setNewCustomerPhone(e.target.value.replace(/[^0-9]/g, ""))}
                 />
                 <input 
                   type="email" 

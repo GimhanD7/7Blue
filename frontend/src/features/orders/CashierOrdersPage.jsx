@@ -15,7 +15,10 @@ import {
   AlertCircle,
   AlertTriangle,
   Layers,
-  Check
+  Check,
+  MapPin,
+  Phone,
+  FileText
 } from "lucide-react";
 import { api } from "../../services/api";
 
@@ -84,20 +87,59 @@ const OrderDrawer = ({ order, onClose, onComplete, onCancel, updating }) => {
         </div>
 
         <div className="flex-1 overflow-y-auto p-6 space-y-6">
-          {/* Customer info */}
+          {/* Customer & Delivery info */}
           <div>
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Customer Information</p>
-            <div className="flex items-center gap-3 bg-slate-50 rounded-2xl p-4 border border-slate-100">
-              <div className="w-11 h-11 rounded-full bg-blue-600 flex items-center justify-center font-black text-white text-base shadow-sm">
-                {(order.customer?.username || "?").charAt(0).toUpperCase()}
+            <p className="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-3">Customer & Delivery Information</p>
+            <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-full bg-blue-600 flex items-center justify-center font-black text-white text-base shadow-sm">
+                  {(order.customer?.username || "?").charAt(0).toUpperCase()}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-bold text-slate-800 text-sm truncate">{order.customer?.username || "Guest Customer"}</p>
+                  <p className="text-xs text-slate-400 truncate">{order.customer?.email || "No email registered"}</p>
+                </div>
+                <span className="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full">
+                  Customer
+                </span>
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-bold text-slate-800 text-sm truncate">{order.customer?.username || "Guest Customer"}</p>
-                <p className="text-xs text-slate-400 truncate">{order.customer?.email || "No email registered"}</p>
-              </div>
-              <span className="text-xs font-bold text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full">
-                Customer
-              </span>
+
+              {/* Delivery Address & Contact Details */}
+              {(order.delivery_address || order.contact_phone || order.delivery_notes) && (
+                <div className="pt-3 border-t border-slate-200/80 space-y-2 text-xs">
+                  {order.delivery_address && (
+                    <div className="flex items-start gap-2 text-slate-700">
+                      <MapPin size={14} className="text-blue-600 shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold text-slate-900">Delivery Address: </span>
+                        <span>{order.delivery_address}</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {order.contact_phone && (
+                    <div className="flex items-center gap-2 text-slate-700">
+                      <Phone size={14} className="text-emerald-600 shrink-0" />
+                      <div>
+                        <span className="font-bold text-slate-900">Contact Phone: </span>
+                        <a href={`tel:${order.contact_phone}`} className="text-blue-600 hover:underline font-semibold">
+                          {order.contact_phone}
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {order.delivery_notes && (
+                    <div className="flex items-start gap-2 text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200/60">
+                      <FileText size={14} className="text-amber-600 shrink-0 mt-0.5" />
+                      <div>
+                        <span className="font-bold text-slate-800">Delivery Note: </span>
+                        <span className="italic">{order.delivery_notes}</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 
@@ -442,6 +484,12 @@ const CashierOrdersPage = () => {
                   <div className="min-w-0">
                     <p className="font-semibold text-slate-800 text-sm truncate">{order.customer?.username || "Guest Customer"}</p>
                     <p className="text-xs text-slate-400 truncate">{order.customer?.email || "—"}</p>
+                    {order.delivery_address && (
+                      <p className="text-[11px] text-blue-600 flex items-center gap-1 mt-0.5 truncate max-w-[180px] font-medium">
+                        <MapPin size={10} className="shrink-0" />
+                        <span className="truncate">{order.delivery_address}</span>
+                      </p>
+                    )}
                   </div>
                 </div>
 

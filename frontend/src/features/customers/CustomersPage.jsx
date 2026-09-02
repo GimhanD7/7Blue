@@ -105,7 +105,16 @@ const CustomersPage = () => {
               </div>
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-1">Phone Number (Optional)</label>
-                <input type="text" className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20" value={formData.phone} onChange={e => setFormData({...formData, phone: e.target.value})} />
+                <input 
+                  type="tel" 
+                  inputMode="numeric" 
+                  pattern="[0-9]*" 
+                  maxLength={15} 
+                  placeholder="e.g. 0771234567"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-blue-500/20" 
+                  value={formData.phone} 
+                  onChange={e => setFormData({...formData, phone: e.target.value.replace(/[^0-9]/g, "")})} 
+                />
               </div>
               <div>
                 <label className="block text-sm font-semibold text-slate-700 mb-1">Email Address (Optional)</label>

@@ -40,6 +40,9 @@ def create_order(db: Session, order_in: schemas.OrderCreate, current_user: User)
         user_id=current_user.id,
         total_amount=total_amount,
         status="pending",
+        delivery_address=order_in.delivery_address,
+        contact_phone=order_in.contact_phone,
+        delivery_notes=order_in.delivery_notes,
         items=order_items
     )
 

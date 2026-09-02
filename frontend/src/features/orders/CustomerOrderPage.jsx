@@ -11,18 +11,26 @@ import {
   Search,
   Droplets,
   Layers,
-  Sparkles
+  Sparkles,
+  MapPin,
+  Phone,
+  FileText
 } from "lucide-react";
 import { api } from "../../services/api";
 
 const CustomerOrderPage = () => {
-  const [inventory, setInventory]     = useState([]);
-  const [cart, setCart]               = useState([]);
-  const [loading, setLoading]         = useState(true);
-  const [submitting, setSubmitting]   = useState(false);
-  const [success, setSuccess]         = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [errorMsg, setErrorMsg]       = useState("");
+  const [inventory, setInventory]         = useState([]);
+  const [cart, setCart]                   = useState([]);
+  const [loading, setLoading]             = useState(true);
+  const [submitting, setSubmitting]       = useState(false);
+  const [success, setSuccess]             = useState(false);
+  const [searchQuery, setSearchQuery]     = useState("");
+  const [errorMsg, setErrorMsg]           = useState("");
+
+  // Delivery details state (with localStorage caching)
+  const [deliveryAddress, setDeliveryAddress] = useState(() => localStorage.getItem("7blue_delivery_address") || "");
+  const [contactPhone, setContactPhone]       = useState(() => localStorage.getItem("7blue_contact_phone") || "");
+  const [deliveryNotes, setDeliveryNotes]     = useState("");
 
   useEffect(() => {
     fetchInventory();
@@ -100,23 +108,41 @@ const CustomerOrderPage = () => {
 
   const submitOrder = async () => {
     if (cart.length === 0) return;
+
+    if (!deliveryAddress.trim()) {
+      setErrorMsg("Please provide your delivery address to dispatch this water order.");
+      return;
+    }
+
     setSubmitting(true);
     setErrorMsg("");
     try {
       const orderPayload = {
+        delivery_address: deliveryAddress.trim(),
+        contact_phone: contactPhone.trim() || undefined,
+        delivery_notes: deliveryNotes.trim() || undefined,
         items: cart.map(item => ({
           inventory_item_id: item.inventory_item_id,
           quantity: item.quantity
         }))
       };
+
       await api.post("/orders/", orderPayload);
+      
+      // Save delivery details for future convenience
+      localStorage.setItem("7blue_delivery_address", deliveryAddress.trim());
+      if (contactPhone.trim()) {
+        localStorage.setItem("7blue_contact_phone", contactPhone.trim());
+      }
+
       setSuccess(true);
       setCart([]);
+      setDeliveryNotes("");
       fetchInventory(); // refresh current stock
-      setTimeout(() => setSuccess(false), 4000);
+      setTimeout(() => setSuccess(false), 5000);
     } catch (error) {
       console.error("Order failed:", error);
-      setErrorMsg(error.response?.data?.detail || "Failed to submit order. Please verify stock.");
+      setErrorMsg(error.response?.data?.detail || error.message || "Failed to submit order. Please verify stock.");
     } finally {
       setSubmitting(false);
     }
@@ -361,6 +387,64 @@ const CustomerOrderPage = () => {
                   ))}
                 </div>
 
+                {/* ── Delivery Details Section ── */}
+                <div className="border-t border-slate-100 pt-4 space-y-2.5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                      <MapPin size={14} className="text-blue-600" /> Delivery Details
+                    </span>
+                    <span className="text-[10px] text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded-full">
+                      Required
+                    </span>
+                  </div>
+
+                  {/* Delivery Address */}
+                  <div>
+                    <textarea
+                      rows={2}
+                      placeholder="Delivery address (e.g. No. 45, Temple Road, Colombo 03)..."
+                      value={deliveryAddress}
+                      onChange={(e) => setDeliveryAddress(e.target.value)}
+                      className={`w-full p-2.5 bg-slate-50 border rounded-xl text-xs text-slate-800 placeholder-slate-400 outline-none focus:bg-white transition-all resize-none font-medium ${
+                        deliveryAddress.trim() 
+                          ? "border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20" 
+                          : "border-amber-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
+                      }`}
+                      required
+                    />
+                  </div>
+
+                  {/* Contact Phone & Notes */}
+                  <div className="grid grid-cols-1 gap-2">
+                    <div className="relative">
+                      <Phone size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="tel"
+                        inputMode="numeric"
+                        pattern="[0-9]*"
+                        maxLength={15}
+                        placeholder="Contact phone (numbers only, e.g. 0771234567)"
+                        value={contactPhone}
+                        onChange={(e) => {
+                          const onlyNums = e.target.value.replace(/[^0-9]/g, "");
+                          setContactPhone(onlyNums);
+                        }}
+                        className="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium"
+                      />
+                    </div>
+                    <div className="relative">
+                      <FileText size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <input
+                        type="text"
+                        placeholder="Delivery notes or landmarks (optional)"
+                        value={deliveryNotes}
+                        onChange={(e) => setDeliveryNotes(e.target.value)}
+                        className="w-full pl-8 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 outline-none focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium"
+                      />
+                    </div>
+                  </div>
+                </div>
+
                 <div className="border-t border-slate-100 pt-4 space-y-2">
                   <div className="flex justify-between items-center text-xs text-slate-500">
                     <span>Subtotal</span>
@@ -378,8 +462,8 @@ const CustomerOrderPage = () => {
 
                 <button
                   onClick={submitOrder}
-                  disabled={submitting}
-                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-4 px-4 rounded-2xl shadow-lg shadow-blue-600/20 transition-all hover:scale-[1.02] disabled:opacity-60 flex justify-center items-center gap-2 cursor-pointer text-base"
+                  disabled={submitting || !deliveryAddress.trim()}
+                  className="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-4 px-4 rounded-2xl shadow-lg shadow-blue-600/20 transition-all hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed flex justify-center items-center gap-2 cursor-pointer text-base"
                 >
                   {submitting ? (
                     <>
