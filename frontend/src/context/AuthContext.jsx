@@ -41,6 +41,21 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const register = async (username, email, password, role = "customer") => {
+    try {
+      const data = await api.register({ username, email, password, role });
+      setToken(data.access_token);
+      localStorage.setItem("token", data.access_token);
+
+      const userData = await api.getMe(data.access_token);
+      setUser(userData);
+      return true;
+    } catch (error) {
+      console.error("Registration failed", error);
+      throw error;
+    }
+  };
+
   const logout = async () => {
     try {
       if (user?.role === "user" || user?.role === "admin") {
@@ -56,7 +71,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout, loading }}>
+    <AuthContext.Provider value={{ user, token, login, register, logout, loading }}>
       {!loading && children}
     </AuthContext.Provider>
   );

@@ -1,0 +1,591 @@
+ 
+
+CREATE TABLE `activity_logs` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `action` varchar(100) NOT NULL,
+  `resource_type` varchar(100) DEFAULT NULL,
+  `resource_id` varchar(100) DEFAULT NULL,
+  `details` text DEFAULT NULL,
+  `timestamp` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `activity_logs`
+--
+
+INSERT INTO `activity_logs` (`id`, `user_id`, `action`, `resource_type`, `resource_id`, `details`, `timestamp`) VALUES
+(1, 1, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-21 08:45:39'),
+(2, 1, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-21 08:50:27'),
+(3, 1, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-21 09:21:14'),
+(4, 1, 'Create User', 'User', '3', 'Created user customer1', '2026-08-21 09:21:36'),
+(5, 1, 'Update User', 'User', '3', 'Updated user customer1', '2026-08-21 09:21:45'),
+(6, 3, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-21 09:21:56'),
+(7, 1, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-21 09:22:35'),
+(8, 1, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-22 16:29:20'),
+(9, 1, 'Add Stock', 'InventoryItem', '1', 'Changed quantity from -1 to 2. Reason: re', '2026-08-22 18:55:16'),
+(10, 1, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 13:09:55'),
+(11, 1, 'Add Stock', 'InventoryItem', '2', 'Changed quantity from -1 to 9. Reason: re', '2026-08-23 13:23:37'),
+(12, 1, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 13:25:48'),
+(13, 1, 'Update User', 'User', '2', 'Updated user user', '2026-08-23 13:26:05'),
+(14, 2, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 13:26:17'),
+(15, 1, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 13:26:29'),
+(16, 1, 'Update User', 'User', '3', 'Updated user customer1', '2026-08-23 13:26:38'),
+(17, 1, 'Update User', 'User', '2', 'Updated user user', '2026-08-23 13:49:11'),
+(18, 1, 'Update User', 'User', '2', 'Updated user user', '2026-08-23 13:49:16'),
+(19, 2, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 14:03:16'),
+(20, 1, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 14:03:36'),
+(21, 1, 'Update User', 'User', '3', 'Updated user customer1', '2026-08-23 14:03:48'),
+(22, 1, 'Update User', 'User', '3', 'Updated user customer1', '2026-08-23 14:04:10'),
+(23, 3, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 14:04:17'),
+(24, 3, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 14:32:34'),
+(25, 1, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 14:32:40'),
+(26, 1, 'Update User', 'User', '3', 'Updated user user1', '2026-08-23 14:32:54'),
+(27, 1, 'Update User', 'User', '2', 'Updated user user', '2026-08-23 14:33:06'),
+(28, 2, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 14:33:10'),
+(29, 3, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 14:34:05'),
+(30, 2, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:02:37'),
+(31, 3, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:02:51'),
+(32, 3, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:04:03'),
+(33, 3, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:11:20'),
+(34, 3, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:12:01'),
+(35, 3, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:13:23'),
+(36, 3, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:17:28'),
+(37, 2, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:19:59'),
+(38, 1, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:20:31'),
+(39, 1, 'Create User', 'User', '4', 'Created user user2', '2026-08-23 15:20:51'),
+(40, 4, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:21:00'),
+(41, 1, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:38:32'),
+(42, 3, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:47:03'),
+(43, 2, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:47:35'),
+(44, 2, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:49:49'),
+(45, 3, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-08-23 15:50:49'),
+(46, 2, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-09-02 13:36:14'),
+(47, 1, 'User Login', 'Auth', NULL, 'User logged in successfully', '2026-09-02 13:36:42');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cash_sessions`
+--
+
+CREATE TABLE `cash_sessions` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `opening_balance` float NOT NULL,
+  `closing_balance` float DEFAULT NULL,
+  `expected_cash` float DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  `status` varchar(20) NOT NULL,
+  `opened_at` datetime NOT NULL,
+  `closed_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `cash_sessions`
+--
+
+INSERT INTO `cash_sessions` (`id`, `user_id`, `opening_balance`, `closing_balance`, `expected_cash`, `notes`, `status`, `opened_at`, `closed_at`) VALUES
+(1, 3, 5000, 5000, 5000, 'Auto-closed on logout', 'closed', '2026-08-23 15:00:36', '2026-08-23 15:11:31'),
+(2, 3, 1, 1, 1, 'Auto-closed on logout', 'closed', '2026-08-23 15:11:50', '2026-08-23 15:11:53'),
+(3, 3, 1, 2, 1, 'Settled on logout (Diff: Rs. 1.00)', 'closed', '2026-08-23 15:12:09', '2026-08-23 15:13:17'),
+(4, 3, 1, 1, 1, 'Settled on logout', 'closed', '2026-08-23 15:13:26', '2026-08-23 15:17:16'),
+(5, 3, 1, 1, 1, 'Settled on logout', 'closed', '2026-08-23 15:17:31', '2026-08-23 15:17:40'),
+(6, 3, 5, 5, 5, 'Settled on logout (Diff: Rs. 0.00)', 'closed', '2026-08-23 15:47:07', '2026-08-23 15:47:30'),
+(7, 3, 5, NULL, NULL, NULL, 'open', '2026-08-23 15:50:51', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `cash_transactions`
+--
+
+CREATE TABLE `cash_transactions` (
+  `id` int(11) NOT NULL,
+  `session_id` int(11) NOT NULL,
+  `type` varchar(20) NOT NULL,
+  `amount` float NOT NULL,
+  `description` varchar(255) DEFAULT NULL,
+  `created_at` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `customers`
+--
+
+CREATE TABLE `customers` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `created_at` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `customers`
+--
+
+INSERT INTO `customers` (`id`, `name`, `phone`, `email`, `created_at`) VALUES
+(1, 'Riley', NULL, NULL, '2026-08-20 12:05:07'),
+(2, 'Toyo', NULL, NULL, '2026-08-20 12:05:07'),
+(3, 'Nawalaka', NULL, NULL, '2026-08-20 12:05:07'),
+(4, 'Samuditha', NULL, NULL, '2026-08-20 12:05:07'),
+(5, 'Walawwa', NULL, NULL, '2026-08-20 12:05:07'),
+(6, 'Dasis Printers', NULL, NULL, '2026-08-20 12:05:07'),
+(7, 'Ayubowan', NULL, NULL, '2026-08-20 12:05:07'),
+(8, 'Ayur Ayur', NULL, NULL, '2026-08-20 12:05:07'),
+(9, 'Factory Salae', NULL, NULL, '2026-08-20 12:05:07'),
+(10, 'Amra Leaf', NULL, NULL, '2026-08-20 12:05:07'),
+(11, 'Seven Wave', NULL, NULL, '2026-08-20 12:05:07'),
+(12, 'Ranmal', NULL, NULL, '2026-08-20 12:05:07');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `inventory_items`
+--
+
+CREATE TABLE `inventory_items` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `quantity` int(11) NOT NULL,
+  `low_stock_threshold` int(11) NOT NULL,
+  `selling_price` float DEFAULT NULL,
+  `cost_price` float DEFAULT NULL,
+  `category` varchar(50) DEFAULT NULL,
+  `unit_type` varchar(20) DEFAULT NULL,
+  `created_at` datetime NOT NULL,
+  `updated_at` datetime NOT NULL,
+  `image_url` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `inventory_items`
+--
+
+INSERT INTO `inventory_items` (`id`, `name`, `quantity`, `low_stock_threshold`, `selling_price`, `cost_price`, `category`, `unit_type`, `created_at`, `updated_at`, `image_url`) VALUES
+(1, '500ml Water Bottle (7 blue)', 1, 50, 55, 0, 'Finished Good', 'Bottle', '2026-08-20 12:05:07', '2026-08-23 15:38:43', '/images/products/bottle_500ml.jpg'),
+(2, '500ml Water Bottle (Private Label)', 0, 50, 60, 0, 'Finished Good', 'Bottle', '2026-08-20 12:05:07', '2026-08-23 15:50:57', '/images/products/bottle_500ml.jpg'),
+(3, '1000ml Water Bottle (7 blue)', -5, 50, 75, 0, 'Finished Good', 'Bottle', '2026-08-20 12:05:07', '2026-08-23 15:38:43', '/images/products/bottle_1300ml.jpg'),
+(4, '1000ml Water Bottle (Private Label)', 0, 50, 80, 0, 'Finished Good', 'Bottle', '2026-08-20 12:05:07', '2026-08-20 12:05:07', '/images/products/bottle_1300ml.jpg'),
+(5, '1500ml Water Bottle (7 blue)', 0, 50, 85, 0, 'Finished Good', 'Bottle', '2026-08-20 12:05:07', '2026-08-20 12:05:07', '/images/products/bottle_1300ml.jpg'),
+(6, '1500ml Water Bottle (Private Label)', 0, 50, 90, 0, 'Finished Good', 'Bottle', '2026-08-20 12:05:07', '2026-08-20 12:05:07', '/images/products/bottle_1300ml.jpg'),
+(7, '5L Water Bottle (7 blue)', 0, 20, 240, 0, 'Finished Good', 'Bottle', '2026-08-20 12:05:07', '2026-08-20 12:05:07', '/images/products/bottle_6l.jpg'),
+(8, '19L Water Bottle 1-10 (7 blue)', 0, 10, 175, 0, 'Finished Good', 'Bottle', '2026-08-20 12:05:07', '2026-08-20 12:05:07', '/images/products/bottle_19l.jpg'),
+(9, '19L Water Bottle Above 10 (7 blue)', 0, 10, 300, 0, 'Finished Good', 'Bottle', '2026-08-20 12:05:07', '2026-08-20 12:05:07', '/images/products/bottle_19l.jpg'),
+(10, '19L Empty Bottle', 0, 20, 1200, 0, 'Packaging', 'Bottle', '2026-08-20 12:05:07', '2026-08-20 12:05:07', '/images/products/bottle_19l.jpg');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `orders`
+--
+
+CREATE TABLE `orders` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `total_amount` float NOT NULL,
+  `status` varchar(50) NOT NULL,
+  `created_at` datetime NOT NULL,
+  `updated_at` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `orders`
+--
+
+INSERT INTO `orders` (`id`, `user_id`, `total_amount`, `status`, `created_at`, `updated_at`) VALUES
+(1, 3, 115, 'completed', '2026-08-21 09:22:27', '2026-08-21 09:22:42'),
+(2, 2, 490, 'completed', '2026-08-23 14:33:45', '2026-08-23 15:38:43'),
+(3, 2, 225, 'pending', '2026-08-23 15:20:26', '2026-08-23 15:20:26'),
+(4, 4, 310, 'pending', '2026-08-23 15:21:12', '2026-08-23 15:21:12'),
+(5, 2, 480, 'completed', '2026-08-23 15:50:10', '2026-08-23 15:50:57');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `order_items`
+--
+
+CREATE TABLE `order_items` (
+  `id` int(11) NOT NULL,
+  `order_id` int(11) NOT NULL,
+  `inventory_item_id` int(11) NOT NULL,
+  `quantity` int(11) NOT NULL,
+  `unit_price` float NOT NULL,
+  `subtotal` float NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `order_items`
+--
+
+INSERT INTO `order_items` (`id`, `order_id`, `inventory_item_id`, `quantity`, `unit_price`, `subtotal`) VALUES
+(1, 1, 1, 1, 55, 55),
+(2, 1, 2, 1, 60, 60),
+(3, 2, 1, 1, 55, 55),
+(4, 2, 2, 1, 60, 60),
+(5, 2, 3, 5, 75, 375),
+(6, 3, 4, 1, 80, 80),
+(7, 3, 1, 1, 55, 55),
+(8, 3, 6, 1, 90, 90),
+(9, 4, 5, 1, 85, 85),
+(10, 4, 2, 1, 60, 60),
+(11, 4, 3, 1, 75, 75),
+(12, 4, 6, 1, 90, 90),
+(13, 5, 2, 8, 60, 480);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `purchase_batches`
+--
+
+CREATE TABLE `purchase_batches` (
+  `id` int(11) NOT NULL,
+  `supplier_id` int(11) NOT NULL,
+  `inventory_item_id` int(11) NOT NULL,
+  `quantity` int(11) NOT NULL,
+  `unit_cost` float NOT NULL,
+  `reference_number` varchar(100) DEFAULT NULL,
+  `created_at` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sales`
+--
+
+CREATE TABLE `sales` (
+  `id` int(11) NOT NULL,
+  `total_amount` float NOT NULL,
+  `payment_method` varchar(50) NOT NULL,
+  `cashier_id` int(11) NOT NULL,
+  `customer_id` int(11) DEFAULT NULL,
+  `created_at` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `sale_items`
+--
+
+CREATE TABLE `sale_items` (
+  `id` int(11) NOT NULL,
+  `sale_id` int(11) NOT NULL,
+  `inventory_item_id` int(11) NOT NULL,
+  `quantity` int(11) NOT NULL,
+  `unit_price` float NOT NULL,
+  `unit_cost` float NOT NULL,
+  `subtotal` float NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `suppliers`
+--
+
+CREATE TABLE `suppliers` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `contact_info` varchar(255) DEFAULT NULL,
+  `created_at` datetime NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `suppliers`
+--
+
+INSERT INTO `suppliers` (`id`, `name`, `contact_info`, `created_at`) VALUES
+(1, 'Ceylon Minerals Manufacturing (Pvt)Ltd', NULL, '2026-08-20 12:05:07'),
+(2, 'Elation Offset (Pvt) Ltd', NULL, '2026-08-20 12:05:07'),
+(3, 'Red Eagle Security Service & Logistic', NULL, '2026-08-20 12:05:07'),
+(4, 'S&I Water Solutions (Pvt) Ltd', NULL, '2026-08-20 12:05:07'),
+(5, 'Aqua Word', NULL, '2026-08-20 12:05:07'),
+(6, 'Elation Offset Printers', NULL, '2026-08-20 12:05:07'),
+(7, 'Kiffs (Pvt) Ltd', NULL, '2026-08-20 12:05:07'),
+(8, 'M&S Industrial Suppliers', NULL, '2026-08-20 12:05:07'),
+(9, 'Mallawa Hardware', NULL, '2026-08-20 12:05:07'),
+(10, 'My Cola Beverages (Pvt) Ltd', NULL, '2026-08-20 12:05:07'),
+(11, 'Polydime International Pvt Ltd', NULL, '2026-08-20 12:05:07'),
+(12, 'Peiris Printers', NULL, '2026-08-20 12:05:07'),
+(13, 'Perfect Printers', NULL, '2026-08-20 12:05:07'),
+(14, 'Perlo Plastimolds (Pvt) Ltd', NULL, '2026-08-20 12:05:07'),
+(15, 'Print Tecach', NULL, '2026-08-20 12:05:07'),
+(16, 'Thiagi Associate (Pvt) Ltd', NULL, '2026-08-20 12:05:07'),
+(17, 'Water Lanka Service (Pvt) Ltd', NULL, '2026-08-20 12:05:07'),
+(18, 'Water Shop', NULL, '2026-08-20 12:05:07');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `hashed_password` varchar(255) NOT NULL,
+  `role` enum('admin','user','customer') NOT NULL,
+  `is_active` tinyint(1) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `username`, `email`, `hashed_password`, `role`, `is_active`) VALUES
+(1, 'admin', 'admin@gmail.com', '$2b$12$oO8g4tTy7b/lYrw0989MO.27fp1r.D/8jaSv6Irha.nlslnIxuOjm', 'admin', 1),
+(2, 'user', 'customer@gmail.com', '$2b$12$LKn0gvpeIdwe8i9G8xYhIuFtqGTk90pkuVR1jsJjmIn0HgFMSNpIS', 'customer', 1),
+(3, 'user1', 'gimhandeshapriya567@gmail.com', '$2b$12$pxzUHA5V62Mudw4pWokZ3O/pwZEfCGlArcX5gThYked1nhxqPKzvW', 'user', 1),
+(4, 'user2', 'admissn@gmail.com', '$2b$12$b7cUCWfhwMpdENtsVzv4au/2OXNA64qe/Zv3K9nMenO0q/NujFE.q', 'customer', 1);
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `activity_logs`
+--
+ALTER TABLE `activity_logs`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `ix_activity_logs_id` (`id`),
+  ADD KEY `ix_activity_logs_action` (`action`),
+  ADD KEY `ix_activity_logs_timestamp` (`timestamp`),
+  ADD KEY `ix_activity_logs_user_id` (`user_id`);
+
+--
+-- Indexes for table `cash_sessions`
+--
+ALTER TABLE `cash_sessions`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `ix_cash_sessions_id` (`id`);
+
+--
+-- Indexes for table `cash_transactions`
+--
+ALTER TABLE `cash_transactions`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `session_id` (`session_id`),
+  ADD KEY `ix_cash_transactions_id` (`id`);
+
+--
+-- Indexes for table `customers`
+--
+ALTER TABLE `customers`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `ix_customers_id` (`id`),
+  ADD KEY `ix_customers_name` (`name`);
+
+--
+-- Indexes for table `inventory_items`
+--
+ALTER TABLE `inventory_items`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `ix_inventory_items_name` (`name`),
+  ADD KEY `ix_inventory_items_id` (`id`);
+
+--
+-- Indexes for table `orders`
+--
+ALTER TABLE `orders`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `ix_orders_id` (`id`);
+
+--
+-- Indexes for table `order_items`
+--
+ALTER TABLE `order_items`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `order_id` (`order_id`),
+  ADD KEY `inventory_item_id` (`inventory_item_id`),
+  ADD KEY `ix_order_items_id` (`id`);
+
+--
+-- Indexes for table `purchase_batches`
+--
+ALTER TABLE `purchase_batches`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `supplier_id` (`supplier_id`),
+  ADD KEY `inventory_item_id` (`inventory_item_id`),
+  ADD KEY `ix_purchase_batches_id` (`id`);
+
+--
+-- Indexes for table `sales`
+--
+ALTER TABLE `sales`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `cashier_id` (`cashier_id`),
+  ADD KEY `customer_id` (`customer_id`),
+  ADD KEY `ix_sales_id` (`id`);
+
+--
+-- Indexes for table `sale_items`
+--
+ALTER TABLE `sale_items`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `sale_id` (`sale_id`),
+  ADD KEY `inventory_item_id` (`inventory_item_id`),
+  ADD KEY `ix_sale_items_id` (`id`);
+
+--
+-- Indexes for table `suppliers`
+--
+ALTER TABLE `suppliers`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `ix_suppliers_name` (`name`),
+  ADD KEY `ix_suppliers_id` (`id`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `ix_users_username` (`username`),
+  ADD UNIQUE KEY `ix_users_email` (`email`),
+  ADD KEY `ix_users_id` (`id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `activity_logs`
+--
+ALTER TABLE `activity_logs`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=48;
+
+--
+-- AUTO_INCREMENT for table `cash_sessions`
+--
+ALTER TABLE `cash_sessions`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT for table `cash_transactions`
+--
+ALTER TABLE `cash_transactions`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `customers`
+--
+ALTER TABLE `customers`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT for table `inventory_items`
+--
+ALTER TABLE `inventory_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT for table `orders`
+--
+ALTER TABLE `orders`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `order_items`
+--
+ALTER TABLE `order_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `purchase_batches`
+--
+ALTER TABLE `purchase_batches`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `sales`
+--
+ALTER TABLE `sales`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `sale_items`
+--
+ALTER TABLE `sale_items`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `suppliers`
+--
+ALTER TABLE `suppliers`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `activity_logs`
+--
+ALTER TABLE `activity_logs`
+  ADD CONSTRAINT `activity_logs_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+
+--
+-- Constraints for table `cash_sessions`
+--
+ALTER TABLE `cash_sessions`
+  ADD CONSTRAINT `cash_sessions_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+
+--
+-- Constraints for table `cash_transactions`
+--
+ALTER TABLE `cash_transactions`
+  ADD CONSTRAINT `cash_transactions_ibfk_1` FOREIGN KEY (`session_id`) REFERENCES `cash_sessions` (`id`);
+
+--
+-- Constraints for table `orders`
+--
+ALTER TABLE `orders`
+  ADD CONSTRAINT `orders_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
+
+--
+-- Constraints for table `order_items`
+--
+ALTER TABLE `order_items`
+  ADD CONSTRAINT `order_items_ibfk_1` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`),
+  ADD CONSTRAINT `order_items_ibfk_2` FOREIGN KEY (`inventory_item_id`) REFERENCES `inventory_items` (`id`);
+
+--
+-- Constraints for table `purchase_batches`
+--
+ALTER TABLE `purchase_batches`
+  ADD CONSTRAINT `purchase_batches_ibfk_1` FOREIGN KEY (`supplier_id`) REFERENCES `suppliers` (`id`),
+  ADD CONSTRAINT `purchase_batches_ibfk_2` FOREIGN KEY (`inventory_item_id`) REFERENCES `inventory_items` (`id`);
+
+--
+-- Constraints for table `sales`
+--
+ALTER TABLE `sales`
+  ADD CONSTRAINT `sales_ibfk_1` FOREIGN KEY (`cashier_id`) REFERENCES `users` (`id`),
+  ADD CONSTRAINT `sales_ibfk_2` FOREIGN KEY (`customer_id`) REFERENCES `customers` (`id`);
+
+--
+-- Constraints for table `sale_items`
+--
+ALTER TABLE `sale_items`
+  ADD CONSTRAINT `sale_items_ibfk_1` FOREIGN KEY (`sale_id`) REFERENCES `sales` (`id`),
+  ADD CONSTRAINT `sale_items_ibfk_2` FOREIGN KEY (`inventory_item_id`) REFERENCES `inventory_items` (`id`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;

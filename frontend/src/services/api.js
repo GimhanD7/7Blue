@@ -14,11 +14,31 @@ export const api = {
       body: formData,
     });
 
+    const data = await response.json().catch(() => null);
+
     if (!response.ok) {
-      throw new Error("Invalid credentials");
+      throw new Error(data?.detail || "Invalid username or password");
     }
 
-    return response.json();
+    return data;
+  },
+
+  async register({ username, email, password, role = "customer" }) {
+    const response = await fetch(`${API_URL}/auth/register`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ username, email, password, role }),
+    });
+
+    const data = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      throw new Error(data?.detail || "Registration failed. Please try again.");
+    }
+
+    return data;
   },
 
   async getMe(token) {

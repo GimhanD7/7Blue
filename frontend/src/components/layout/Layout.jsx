@@ -282,7 +282,7 @@ const Layout = () => {
       )}
 
       {/* Sidebar (Blue Theme) */}
-      <aside className={`fixed md:sticky top-0 left-0 h-screen w-[280px] bg-blue-700 text-white flex flex-col z-50 transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0 shadow-2xl md:shadow-none"}`}>
+      <aside className={`fixed md:sticky top-0 left-0 h-screen w-[280px] bg-blue-700 text-white flex flex-col z-50 no-scrollbar transition-transform duration-300 ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0 shadow-2xl md:shadow-none"}`}>
         <div className="p-6 flex items-center gap-3 border-b border-blue-600">
           <img src="/logo.jpeg" alt="7BLUE" className="h-12 w-auto bg-white p-1 rounded-lg shadow-sm" />
           <button className="md:hidden ml-auto text-blue-200 hover:text-white bg-blue-800 rounded-md p-1" onClick={() => setSidebarOpen(false)}>
@@ -290,7 +290,7 @@ const Layout = () => {
           </button>
         </div>
 
-        <nav className="flex-1 p-4 flex flex-col gap-1 overflow-y-auto">
+        <nav className="flex-1 p-4 flex flex-col gap-1 overflow-y-auto no-scrollbar">
           <div className="text-xs font-semibold text-blue-300 uppercase tracking-wider mb-2 px-4 mt-4">Menu</div>
           {visibleNavItems.map((item) => (
             <NavLink
