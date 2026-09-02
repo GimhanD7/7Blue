@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { api } from "../services/api";
+import { autoCloseCashSession } from "../services/cashService";
 
 const AuthContext = createContext(null);
 
@@ -40,10 +41,18 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const logout = () => {
-    setToken(null);
-    setUser(null);
-    localStorage.removeItem("token");
+  const logout = async () => {
+    try {
+      if (user?.role === "user" || user?.role === "admin") {
+        await autoCloseCashSession();
+      }
+    } catch (e) {
+      console.warn("Auto close shift error on logout:", e);
+    } finally {
+      setToken(null);
+      setUser(null);
+      localStorage.removeItem("token");
+    }
   };
 
   return (

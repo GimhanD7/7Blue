@@ -249,8 +249,12 @@ const SalesPage = () => {
                   onClick={() => inStock && addToCart(product)}
                   className={`relative p-4 rounded-xl border ${inStock ? 'border-slate-200 bg-white hover:border-blue-300 hover:shadow-md cursor-pointer' : 'border-slate-200 bg-slate-100 opacity-60 cursor-not-allowed'} transition-all flex flex-col items-center text-center`}
                 >
-                  <div className="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 mb-3">
-                    <ShoppingCart size={28} />
+                  <div className="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center text-blue-500 mb-3 overflow-hidden">
+                    {product.image_url ? (
+                      <img src={product.image_url} alt={product.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <ShoppingCart size={28} />
+                    )}
                   </div>
                   <h3 className="font-semibold text-slate-800 text-sm mb-1">{product.name}</h3>
                   <p className="text-blue-600 font-bold">LKR {product.selling_price.toFixed(2)}</p>
@@ -298,7 +302,16 @@ const SalesPage = () => {
             cart.map(item => (
               <div key={item.id} className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col gap-2">
                 <div className="flex justify-between items-start">
-                  <span className="font-semibold text-slate-800 text-sm leading-tight">{item.name}</span>
+                  <div className="flex items-center gap-2">
+                    {item.image_url ? (
+                      <img src={item.image_url} alt={item.name} className="w-8 h-8 rounded object-cover border border-slate-200 shrink-0" />
+                    ) : (
+                      <div className="w-8 h-8 rounded bg-slate-100 flex items-center justify-center text-slate-400 border border-slate-200 shrink-0">
+                        <ShoppingCart size={14} />
+                      </div>
+                    )}
+                    <span className="font-semibold text-slate-800 text-sm leading-tight">{item.name}</span>
+                  </div>
                   <button onClick={() => removeFromCart(item.id)} className="text-slate-300 hover:text-red-500 transition-colors">
                     <Trash2 size={16} />
                   </button>

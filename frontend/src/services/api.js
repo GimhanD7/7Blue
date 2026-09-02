@@ -34,4 +34,53 @@ export const api = {
 
     return response.json();
   },
+
+  async get(endpoint) {
+    const token = localStorage.getItem("token");
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    const response = await fetch(`${API_URL}${endpoint}`, { headers });
+    if (!response.ok) throw new Error("API request failed");
+    return { data: await response.json() };
+  },
+
+  async post(endpoint, data) {
+    const token = localStorage.getItem("token");
+    const headers = {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+    const response = await fetch(`${API_URL}${endpoint}`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) throw new Error("API request failed");
+    return { data: await response.json() };
+  },
+
+  async put(endpoint, data) {
+    const token = localStorage.getItem("token");
+    const headers = {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    };
+    const response = await fetch(`${API_URL}${endpoint}`, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify(data),
+    });
+    if (!response.ok) throw new Error("API request failed");
+    return { data: await response.json() };
+  },
+
+  async delete(endpoint) {
+    const token = localStorage.getItem("token");
+    const headers = token ? { Authorization: `Bearer ${token}` } : {};
+    const response = await fetch(`${API_URL}${endpoint}`, {
+      method: "DELETE",
+      headers,
+    });
+    if (!response.ok) throw new Error("API request failed");
+    return { data: await response.json() };
+  },
 };
